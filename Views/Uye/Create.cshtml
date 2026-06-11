@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Yeni Üye";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-person-plus"></i> Yeni Üye Kaydı</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ad Soyad</label>
+                        <input name="adSoyad" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">E-posta</label>
+                        <input name="eposta" type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Telefon</label>
+                        <input name="telefon" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Başlangıç Tarihi</label>
+                        <input name="baslangicTarihi" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Paket</label>
+                        <select name="paketId" class="form-select" required>
+                            <option value="">-- Paket Seçin --</option>
+                            @foreach (var p in ViewBag.Paketler)
+                            {
+                                <option value="@p.Id">@p.Ad - @p.Fiyat.ToString("N0") TL (@p.AySuresi Ay)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> Bitiş tarihi, başlangıç tarihine seçilen paket süresi eklenerek otomatik hesaplanır.
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gym"><i class="bi bi-check-lg"></i> Kaydı Tamamla</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

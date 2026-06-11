@@ -1,0 +1,36 @@
+@model SporSalonu.Models.Paket
+@{
+    ViewData["Title"] = "Paket Ekle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Yeni Paket Ekle</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label asp-for="Ad" class="form-label fw-semibold">Paket Adı</label>
+                        <input asp-for="Ad" class="form-control" placeholder="Örn: Aylık, 3 Aylık, Yıllık" required>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Fiyat" class="form-label fw-semibold">Fiyat (TL)</label>
+                            <input asp-for="Fiyat" class="form-control" type="number" step="0.01" min="0" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AySuresi" class="form-label fw-semibold">Süre (Ay)</label>
+                            <input asp-for="AySuresi" class="form-control" type="number" min="1" required>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gym"><i class="bi bi-save"></i> Kaydet</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+@model SporSalonu.Models.Uye
+@{
+    ViewData["Title"] = "Üye Detay";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-person-badge"></i> Üye Detay</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tr>
+                        <th class="bg-dark-gym text-white">Ad Soyad</th>
+                        <td class="fw-bold">@Model.AdSoyad</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">E-posta</th>
+                        <td>@Model.Eposta</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Telefon</th>
+                        <td>@Model.Telefon</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Paket</th>
+                        <td><span class="badge badge-gym">@Model.Paket.Ad</span></td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Başlangıç Tarihi</th>
+                        <td>@Model.BaslangicTarihi.ToString("dd.MM.yyyy")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Bitiş Tarihi</th>
+                        <td>@Model.BitisTarihi.ToString("dd.MM.yyyy")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Durum</th>
+                        <td>
+                            @if (Model.BitisTarihi < DateTime.Now)
+                            {
+                                <span class="badge bg-danger">Süresi Doldu</span>
+                            }
+                            else if (Model.BitisTarihi <= DateTime.Now.AddDays(30))
+                            {
+                                <span class="badge bg-warning text-dark">Yakında Bitecek</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Aktif</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Kaydeden Personel</th>
+                        <td>@Model.Kullanici.AdSoyad</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-dark-gym text-white">Kayıt Tarihi</th>
+                        <td>@Model.KayitTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                    </tr>
+                </table>
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-gym"><i class="bi bi-pencil"></i> Düzenle</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
